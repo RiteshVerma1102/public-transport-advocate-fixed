@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Public Transportation Advocate</title>
+    <meta name="description" content="Plan smarter trips with buses, trains, metro, and shared mobility — a frontend Gemini chatbot." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__brand">
+          <span class="header__logo" aria-hidden="true">🚌</span>
+          <div>
+            <h1 class="header__title">Public Transportation Advocate</h1>
+            <p class="header__subtitle">
+              Plan smarter trips — buses, trains, metro, and shared mobility first. Frontend-only demo using current supported Gemini models from your browser.
+            </p>
+          </div>
+        </div>
+        <div class="header__context">
+          <label class="field-label" for="city-input">Your city (optional)</label>
+          <input
+            id="city-input"
+            type="text"
+            class="city-input"
+            placeholder="e.g. Chicago, Berlin, Mumbai"
+            autocomplete="address-level2"
+          />
+        </div>
+      </header>
+
+      <section class="api-key-panel" aria-label="Gemini API key">
+        <p class="api-key-panel__hint">
+          <strong>Gemini key required:</strong> paste your own Gemini API key from
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+          No key is included in this project; saving is optional and only uses <code>sessionStorage</code> for this tab.
+        </p>
+        <div class="api-key-panel__row">
+          <label class="sr-only" for="api-key-input">Gemini API key</label>
+          <input
+            id="api-key-input"
+            type="password"
+            placeholder="Paste your Gemini API key…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="btn-secondary" id="save-key-btn" title="Store in sessionStorage for this tab">
+            Remember key (session)
+          </button>
+          <button type="button" class="btn-secondary" id="clear-key-btn">Clear</button>
+          <label class="field-label api-key-panel__show">
+            <input type="checkbox" id="show-key" />
+            Show
+          </label>
+          <span id="api-key-status" class="api-key-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <main class="chat-shell">
+        <div id="chat-log" class="chat-log" aria-live="polite" aria-relevant="additions"></div>
+
+        <div id="loading-row" class="loading-row hidden" role="status">
+          <span class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Finding the best public options…</span>
+        </div>
+
+        <section class="quick-actions" aria-label="Quick prompts">
+          <span class="quick-actions__label">Quick asks:</span>
+          <div class="quick-actions__buttons">
+            <button type="button" class="chip" data-prompt="How can I plan a trip from A to B using only public transport?">A → B by transit</button>
+            <button type="button" class="chip" data-prompt="What is usually the cheapest way to commute in a city without a car?">Cheapest commute</button>
+            <button type="button" class="chip" data-prompt="Compare metro vs bus for daily commuting: pros and cons.">Metro vs bus</button>
+            <button type="button" class="chip" data-prompt="What environmental benefits do I get from taking the train instead of driving?">Environmental benefits</button>
+          </div>
+        </section>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message-input">Your message</label>
+          <textarea
+            id="message-input"
+            class="composer__input"
+            rows="2"
+            placeholder="Ask about routes, tickets, or the best public options…"
+            required
+          ></textarea>
+          <button type="submit" class="composer__send" id="send-btn">Send</button>
+        </form>
+      </main>
+
+      <footer class="footer">
+        <p>Calls the Gemini API directly from this page with your key · Tips are general; check local transit agencies for schedules and fares.</p>
+      </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
